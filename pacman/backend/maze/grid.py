@@ -15,20 +15,30 @@ class Maze():
 
 
     def can_move(self, cell, direction):
-        x = cell[0]
-        y = cell[1]
+        x, y = cell
 
         if 0 > x >= len(self.grid[0]) or 0 > x >= len(self.grid):
             raise MazeGenerationError("Invalid cell coordinates.")
 
-        return self.has_wall(x, y, direction)
+        if not self.has_wall(x, y, direction):
+            return True
+
+        n_x = x + direction.dx
+        n_y = y + direction.dy
+
+        neighbour = (n_x, n_y)
+
+        if self.is_blocked(neighbour):
+            return False
+
+        return True
 
 
     def neighbours(self, cell):
         walkable_neighbours = []
 
         for direction in Direction:
-            if not self.can_move(cell, direction):
+            if self.can_move(cell, direction):
                 x = cell[0] + direction.dx
                 y = cell[1] + direction.dy
 
@@ -37,13 +47,34 @@ class Maze():
         return walkable_neighbours
 
 
-    def is_blocked(self):
-        pass
+    def is_blocked(self, cell):
+        x, y = cell
+
+        return self.grid[x][y] == 15
 
 
     def corners(self):
-        pass
+        corners_dict = {
+            "Top-left": (0, 0),
+            "Top-right": (self.width - 1, 0),
+            "Bottom-left": (0, self.height - 1),
+            "Bottom-right": (self.width - 1, self.height - 1)
+        }
 
+        corners_res = {}
 
+        for name, cell in corners_dict.items():
+            blocked = self.is_blocked(cell)
+            nei = self.neighbours(cell)
+
+            corners_res[name] = {
+                "coordinate": cell,
+                "blocked": blocked,
+                "neighbours": nei
+            }
+
+        return corners_res
+
+    
     def center(self):
         pass
