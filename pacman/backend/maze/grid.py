@@ -77,4 +77,30 @@ class Maze():
 
     
     def center(self):
-        pass
+        center_val = []
+
+        if self.width % 2 == 0:
+            center_x = [
+                self.width // 2 - 1,
+                self.width // 2
+            ]
+        else:
+            center_x = [
+                self.width // 2
+            ]
+
+        if self.height % 2 == 0:
+            center_y = [
+                self.height // 2 - 1,
+                self.height // 2
+            ]
+        else :
+            center_y = [
+                self.height // 2
+            ]
+
+        for y in center_y:
+            for x in center_x:
+                center_val.append((x, y))
+
+        return center_val
