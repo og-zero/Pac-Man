@@ -1,0 +1,50 @@
+from collections import deque
+
+
+def _bfs(maze, start):
+
+    queue = deque([start])    
+
+    distances = {start: 0} 
+    parents = {start: None}
+
+    while queue:
+        current = queue.popleft()
+
+        for neighbour in maze.neighbours(current):
+            if neighbour in distances:
+                continue
+
+            distances[neighbour] = distances[current] + 1
+            parents[neighbour] = current
+
+            queue.append(neighbour)
+
+    return distances, parents    
+
+
+def distances_from(maze, start):
+    distances, _ = _bfs(maze, start)
+    return distances
+
+
+def reachable_cells(maze, start):
+    distances, _ = _bfs(maze, start)
+    return set(distances.keys())
+
+
+def next_step_towards(maze, start, goal):
+    _ , parents = _bfs(maze,start)
+
+    if goal not in parents:
+        return None
+
+    if start == goal:
+        return start
+
+    current = goal
+
+    while parents[current] != start:
+        current = parents[current]
+
+    return current
