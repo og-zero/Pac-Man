@@ -9,6 +9,7 @@ class Items:
         self.super_pacgums = set()
 
     def place_items(self, maze, start, pacgum_count):
+        corners = set(maze.corners())
         corners = maze.corners()
         walkable_cells = reachable_cells(maze, start)
         player_start = maze.center()
@@ -23,7 +24,7 @@ class Items:
         )
 
         self.super_pacgums = corners & walkable_cells
-        if self.super_pacgums < len(corners):
+        if len(self.super_pacgums) < len(corners):
             raise ConfigError("Warning: some corners are unreachable, "
               "skipping their super-pacgums")
 
@@ -44,3 +45,22 @@ class Items:
 
     def is_level_complete(self):
         return not self.pacgums and not self.super_pacgums
+
+
+from ...app import main
+def test_same_seed_same_pacgums():
+    maze = main()
+    start = maze.center()
+
+    a = Items(seed=42)
+    a.place_items(maze, start[0], pacgum_count=50)
+
+    b = Items(seed=42)
+    b.place_items(maze, start[0], pacgum_count=50)
+
+    assert a.pacgums == b.pacgums
+    assert a.super_pacgums == b.super_pacgums
+
+
+if __name__ == "__main__":
+    test_same_seed_same_pacgums()
