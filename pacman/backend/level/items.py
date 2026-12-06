@@ -28,4 +28,19 @@ class Items:
               "skipping their super-pacgums")
 
         self.pacgums = set(pacgums)
-        
+
+
+    def eat(self, cell):
+        if cell in self.pacgums:
+            self.pacgums.remove(cell)
+            return "pacgum"
+
+        if cell in self.super_pacgums:
+            self.super_pacgums.remove(cell)
+            return "super_pacgum"
+
+        return None
+
+
+    def is_level_complete(self):
+        return not self.pacgums and not self.super_pacgums
