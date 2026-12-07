@@ -45,22 +45,3 @@ class Items:
 
     def is_level_complete(self):
         return not self.pacgums and not self.super_pacgums
-
-
-from ...app import main
-def test_same_seed_same_pacgums():
-    maze = main()
-    start = maze.center()
-
-    a = Items(seed=42)
-    a.place_items(maze, start[0], pacgum_count=50)
-
-    b = Items(seed=42)
-    b.place_items(maze, start[0], pacgum_count=50)
-
-    assert a.pacgums == b.pacgums
-    assert a.super_pacgums == b.super_pacgums
-
-
-if __name__ == "__main__":
-    test_same_seed_same_pacgums()

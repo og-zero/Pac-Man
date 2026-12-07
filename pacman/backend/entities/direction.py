@@ -1,0 +1,29 @@
+from enum import Enum
+
+class Direction(Enum):
+    UP = (0, -1, 1)
+    RIGHT = (1, 0, 2)
+    DOWN = (0, 1, 4)
+    LEFT = (-1, 0, 8)
+
+    @property
+    def dx(self):
+        return self.value[0]
+
+    @property
+    def dy(self):
+        return self.value[1]
+
+    @property
+    def wall_bit(self):
+        return self.value[2]
+
+    @property
+    def opposite(self):
+        opposites = {
+            Direction.UP: Direction.DOWN,
+            Direction.DOWN: Direction.UP,
+            Direction.LEFT: Direction.RIGHT,
+            Direction.RIGHT: Direction.LEFT,
+        }
+        return opposites[self]

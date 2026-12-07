@@ -1,7 +1,7 @@
 
-def print_maze(width, height, maze):
+def print_maze(width, height, maze, pacgums, super_pacgums):
     """Print the maze as ASCII art for debugging."""
-
+    print(maze)
     height = len(maze)
     width = len(maze[0])
 
@@ -15,7 +15,14 @@ def print_maze(width, height, maze):
         row = "|"
         for x in range(width):
             cell = maze[y][x]
-            symbol = "#" if cell == 15 else " "
+            if cell == 15:
+                symbol = "#"
+            elif (x, y) in pacgums:
+                symbol = "."
+            elif (x, y) in super_pacgums:
+                symbol = "O"
+            else: 
+                symbol = " "
             row += f" {symbol} |"
 
         print(row)

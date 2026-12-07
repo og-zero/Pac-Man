@@ -2,7 +2,6 @@ from collections import deque
 
 
 def _bfs(maze, start):
-
     queue = deque([start])    
 
     distances = {start: 0} 

@@ -1,7 +1,7 @@
 from ..errors import ConfigError
 import json
 from .comments import strip_comments
-
+from .models import GameConfig
 
 def load_config(path):
     try:
@@ -12,7 +12,8 @@ def load_config(path):
     except (OSError, json.JSONDecodeError, UnicodeDecodeError) as e:
         raise ConfigError(f"Opening file failed: {e}")
 
-    print(config_json)
-
-
-load_config("/home/mzougari/Desktop/Pac-Man/config.json")
+    try:
+        valid_schima = GameConfig.model_validate(config_json)
+        return valid_schima
+    except Exception as e:
+        print(f"{e}.")
