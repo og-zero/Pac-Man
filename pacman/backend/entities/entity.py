@@ -45,3 +45,9 @@ class Entity:
         n_dy = y + (self.direction.dy * self.progress)
 
         return (n_dx, n_dy)
+
+
+    def reset_position(self):
+        self.cell = self.start
+        self.direction  = None
+        self.progress = 0.0

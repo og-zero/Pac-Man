@@ -16,7 +16,8 @@ class Player(Entity):
 
 
     def respawn(self):
-        pass
+        self.reset_position()
+        self.wanted = None
 
     def chose_direction(self, maze):
         if self.wanted is not None and maze.can_move(maze, self.direction):
