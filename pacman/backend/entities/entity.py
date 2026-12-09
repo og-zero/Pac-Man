@@ -33,3 +33,15 @@ class Entity:
             if self.direction is None:
                 self.progress = 0.0
                 break
+
+    @property
+    def position(self):
+        x, y = self.cell
+
+        if self.direction is None:
+            return (float(x), float(y))
+
+        n_dx = x + (self.direction.dx * self.progress)
+        n_dy = y + (self.direction.dy * self.progress)
+
+        return (n_dx, n_dy)
