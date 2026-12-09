@@ -1,18 +1,30 @@
+from .entity import Entity, next_cell
 
 
-class Player:
+class Player(Entity):
     def __init__(self, start, speed):
-        self.start = start          # spawn cell, used again for respawn
-        self.cell = start           # cell we're coming from
-        self.direction = None       # current movement, None = standing still
+        super().__init__(start, speed)
         self.wanted = None          # last key pressed (buffered turn)
-        self.progress = 0.0         # 0.0 -> 1.0 towards the next cell
-        self.speed = speed          # cells per second
-
 
     def set_wanted_direction(self, direction):
         self.wanted = direction
 
+        if self.direction is not None and direction == self.direction.opposite:
+            self.cell = next_cell(self.cell, self.direction)
+            self.direction = direction
+            self.progress = 1 - self.progress
+
 
     def respawn(self):
         pass
+
+    def chose_direction(self, maze):
+        if self.wanted is not None and maze.can_move(maze, self.direction):
+            self.direction = self.wanted
+            return
+
+        elif self.direction is not None and maze.can_move(maze, self.direction):
+            return 
+
+        else:
+            self.direction = None
