@@ -1,7 +1,7 @@
 from collections import deque
 
 
-def _bfs(maze, start):
+def _bfs(maze, start, forbidden=None):
     queue = deque([start])    
 
     distances = {start: 0} 
@@ -32,18 +32,27 @@ def reachable_cells(maze, start):
     return set(distances.keys())
 
 
-def next_step_towards(maze, start, goal):
+def first_step_towards(maze, start, goal, forbidden=None):
     _ , parents = _bfs(maze,start)
-
+    
     if goal not in parents:
-        return None
-
-    if start == goal:
-        return start
-
+            return None
+        
     current = goal
-
+    
     while parents[current] != start:
         current = parents[current]
-
+        
     return current
+    
+
+def next_step_towards(maze, start, goal, blocked=None):
+
+    if start == goal:
+        return None
+    
+    step = first_step_towards(maze, start, goal, forbidden=blocked) 
+    if step is None and blocked is not None:
+        step = first_step_towards(maze, start, goal)
+        
+    return step

@@ -4,7 +4,7 @@ from ..maze import pathfinding
 from .direction import Direction
 
 
-class GhostMode():
+class GhostMode(Enum):
     CHASE = auto()
     FRIGHTENED = auto()
     EATEN = auto()
@@ -47,4 +47,4 @@ class Ghost(Entity):
         
         self.direction = self.to_direction(self.start, next_step)
         
-        return self.direction
+        return self.direction  
