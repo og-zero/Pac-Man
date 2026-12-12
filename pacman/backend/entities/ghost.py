@@ -39,8 +39,8 @@ class Ghost(Entity):
     
     def choose_direction(self, maze, goal):
         forbiden = self.is_behind()
-        next_step = pathfinding.next_step_towards(maze, self.start, 
-                                                  goal, forbiden)
+        next_step = pathfinding.next_step_towards(maze, self.cell, 
+                                                  goal, forbiden=self.is_behind())
         
         if next_step is None:
             return None
