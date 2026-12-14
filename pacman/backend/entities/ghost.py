@@ -55,3 +55,28 @@ class Ghost(Entity):
         self.direction = self.to_direction(self.start, next_step)
         
         return self.direction  
+    
+    
+    def get_eaten(self, respawn_time):
+        self.mode = GhostMode.EATEN
+        self.respawn_timer = respawn_time
+        self.direction = None
+        self.progress = 0.0
+        
+        
+    def respawn(self):
+        """Back to the home corner, chasing, at normal speed."""
+        self.reset_position()  
+        self.mode = GhostMode.CHASE
+        self.speed = self.normal_speed
+        self.respawn_timer = 0.0
+    
+        
+    def update(self, maze, dt):
+        if self.mode == GhostMode.EATEN:
+            self.respawn_timer -= dt
+            if self.respawn_timer <= 0:
+                self.respawn()
+            return                        
+
+        self.update_movement(maze, dt) 
