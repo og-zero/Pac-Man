@@ -2,6 +2,7 @@ from .entity import Entity
 from enum import Enum, auto
 from ..maze import pathfinding
 from .direction import Direction
+from .ghost_ai import FleeStrategy
 
 
 class GhostMode(Enum):
@@ -19,6 +20,7 @@ class Ghost(Entity):
         self.player = player
         self.respawn_timer = 0.0
         self.normal_speed = speed
+        self.flee_strategy = FleeStrategy
            
     
     def is_behind(self):
@@ -38,9 +40,14 @@ class Ghost(Entity):
     
     
     def choose_direction(self, maze, goal):
+        if self.mode == GhostMode.FRIGHTENED:
+            target = self.flee_strategy
+        else:
+            target = self.strategy.target(self)
+            
         forbiden = self.is_behind()
-        next_step = pathfinding.next_step_towards(maze, self.cell, 
-                                                  goal, forbiden=self.is_behind())
+        next_step = pathfinding.next_step_towards(maze, self.cell,
+                                                  goal, forbiden)
         
         if next_step is None:
             return None
