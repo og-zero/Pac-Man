@@ -1,4 +1,4 @@
-from .entity import Entity
+from .entity import Entity, next_cell
 from enum import Enum, auto
 from ..maze import pathfinding
 from .direction import Direction
@@ -47,7 +47,7 @@ class Ghost(Entity):
             
         forbiden = self.is_behind()
         next_step = pathfinding.next_step_towards(maze, self.cell,
-                                                  goal, forbiden)
+                                                  target, forbiden)
         
         if next_step is None:
             return None
@@ -80,3 +80,31 @@ class Ghost(Entity):
             return                        
 
         self.update_movement(maze, dt) 
+    
+    
+    def frighten(self, speed_factor):
+        if self.mode == GhostMode.EATEN:
+            return
+        
+        if self.mode == GhostMode.CHASE:
+            self.reverse()
+        
+        self.mode = GhostMode.FRIGHTENED
+        self.speed = self.normal_speed * speed_factor
+        
+    
+    def reverse(self):
+        if not self.direction:
+            None
+        
+        self.cell = next_cell(self.cell, self.direction)
+        self.direction = self.direction.opposite
+        self.progress = 1 - self.progress
+        
+    
+    def calm_down(self):
+        """Frightened timer ended."""
+        if self.mode != GhostMode.FRIGHTENED:
+            return
+        self.mode = GhostMode.CHASE
+        self.speed = self.normal_speed
