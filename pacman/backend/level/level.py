@@ -48,7 +48,7 @@ class Level:
                 self.events.append(("player_hit", ghost))
                 self.on_player_hit()
             
-            return self.events
+        return self.events
         
     
     def tick_timers(self, dt):
@@ -86,9 +86,10 @@ class Level:
         self.frightened_timer = 0.0 
         self.ghost_combo = 0
     
+    
     def is_cleared(self):
-        pass
+        return self.items.is_level_complete()
 
 
     def time_is_over(self):
-        pass
+        return self.time_left <= 0
