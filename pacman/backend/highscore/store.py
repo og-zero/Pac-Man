@@ -2,10 +2,12 @@ from  pathlib import Path
 from .models import HighscoreEntry
 from ..errors import ConfigError
 from ..log import warn 
+from pathlib import Path
 from .validation import (clean_name, 
                          is_valid_name, 
                          is_valid_score)
 import json
+import os
 
 MAX_ENTRIES = 10
 
@@ -94,6 +96,32 @@ class HighscoreStore:
         return self.entries
     
     
+    def save(self):
+        path = Path(self.path)
+        temp_path = path.with_name(path.name + ".tmp")
+        
+        print(self.entries)
+        data = [{"name": e.name, "score": e.score} for e in self.entries]
+        
+        try:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            
+            with open(temp_path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=2, ensure_ascii=False)
+                f.flush()
+                os.fsync(f.fileno())
+            
+            os.replace(temp_path, path)
+        
+            return True
+        except OSError as e:
+            warn(f"Could not save highscores ({e}), keeping them in memory")
+            try:
+                temp_path.unlink(missing_ok=True) #unlink is a deleted file older methode on unix
+            except OSError:
+                pass
+            return False
+        
     
 # store = HighscoreStore("test_scores.json")
 
