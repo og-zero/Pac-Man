@@ -1,6 +1,5 @@
-from config.models import GameConfig
 
-class Score(GameConfig):
+class Score:
     def __init__(self, config):
         self.score = 0
         self.points_per_pacgum = config.points_per_pacgum

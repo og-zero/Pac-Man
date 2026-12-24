@@ -10,7 +10,7 @@ class GameState(Enum):
     ENTER_NAME = auto()
     
 
-ALLOWED_TRANSITIONS = dict[GameState, set[GameState]] = {
+ALLOWED_TRANSITIONS: dict[GameState, set[GameState]] = {
     GameState.MAIN_MENU: {GameState.PLAYING},
     GameState.PLAYING: {GameState.PAUSED, GameState.LEVEL_COMPLETE, 
                         GameState.GAME_OVER, GameState.VICTORY},

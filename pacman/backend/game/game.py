@@ -1,11 +1,16 @@
 from .states import GameState, ALLOWED_TRANSITIONS
-from .cheats import CheatState
+# from .cheats import CheatState
 from ..level.factory import build_level
 from .scoring import Score
 from ..errors import InvalidTransitionError
 from .actions import Actions, MOVES_ACTIONS
 from ..entities import player
-
+from ..highscore.store import HighscoreStore
+from ..log import warn
+from .snapshot import (GameSnapshot, 
+                       make_ghost_view,
+                       make_maze_view, 
+                       make_player_view)
 
 MAX_DT = 0.1
 
@@ -13,12 +18,14 @@ MAX_DT = 0.1
 class Game:
     def __init__(self, config):
         self.config = config
-        self.state = GameState.MENU
-        self.cheats = CheatState()
+        self.state = GameState.MAIN_MENU
+        # self.cheats = CheatState()
         self.score = None
         self.lives = 0
         self.level_index = 0
         self.level = None
+        self.highscore = None
+        self.highscore = HighscoreStore(self.config.highscore_filename)
         
     def new_game(self):
         """Start (or restart) a game from level 1."""
@@ -27,6 +34,7 @@ class Game:
         self.level_index = 0
         self.level = build_level(self.config, self.level_index)
         self.state = GameState.PLAYING
+        self.highscore.load()
 
     def update(self, dt):
         if self.state != GameState.PLAYING:
@@ -103,14 +111,45 @@ class Game:
                 self.change_state(GameState.ENTER_NAME)
             elif self.state == GameState.LEVEL_COMPLETE:
                 self.next_level()
-    
-    
+     
     def snapshot(self):
-        pass
-    
+        """A read-only picture of the game for the frontend."""
+        score = self.score.score if self.score else 0
+        common = dict(
+            state=self.state,
+            score=score,
+            lives=self.lives,
+            level_count=len(self.config.levels),
+            highscore=self.highscore.top(),
+            qualifies=self.highscore.qualifies(score),
+        )
+
+        if self.level is None:                    
+            return GameSnapshot(**common)
+
+        level = self.level
+        return GameSnapshot(
+            **common,
+            level_number=self.level_index + 1,
+            time_left=level.time_left,
+            maze=make_maze_view(level.maze),
+            pacgums=frozenset(level.items.pacgums),
+            super_pacgums=frozenset(level.items.super_pacgums),
+            player=make_player_view(level.player),
+            ghosts=tuple(
+                make_ghost_view(g, i, level.frightened_timer)
+                for i, g in enumerate(level.ghosts)
+            ),
+        )
     
     def submit_name(self, name):
-        pass
+        if self.state != GameState.ENTER_NAME:
+            return
+        if name and name.strip():
+            if self.highscore.add(name, self.score.value):
+                self.highscore.save()
+                
+        self.change_state(GameState.MAIN_MENU)
     
     
     def change_state(self, new_state):

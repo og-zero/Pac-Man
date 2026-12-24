@@ -12,6 +12,7 @@ class Actions(Enum):
     MOVE_DOWN = auto()
     MOVE_LEFT = auto()
     MOVE_RIGHT = auto()
+    CHEAT = auto()
     
     
 MOVES_ACTIONS = { 
