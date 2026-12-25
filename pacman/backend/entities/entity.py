@@ -1,11 +1,10 @@
-from ..game.game import Game
-from .player import Player 
-
 def next_cell(cell, direction):
     return (cell[0] + direction.dx, cell[1] + direction.dy)
 
 class Entity:
     def __init__(self, start, speed):
+        from .player import Player 
+        
         self.start = start
         self.cell = start
         self.direction = None
@@ -14,6 +13,7 @@ class Entity:
         self.player = Player(self.start, self.speed)
 
     def update_movement(self, maze, dt):
+        from ..game.game import Game
         game = Game()
         dt = game.update(dt)
 

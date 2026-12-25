@@ -12,3 +12,8 @@ class MazeGenerationError(PacmanError):
 
 class HighscoreError(PacmanError):
     """Raised when highscore operations fail."""
+    
+    
+class InvalidTransitionError(PacmanError):
+    """Raised when a state machine attempts a disallowed transition."""
+    

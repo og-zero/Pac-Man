@@ -82,7 +82,7 @@ class Ghost(Entity):
         self.update_movement(maze, dt) 
     
     
-    def frighten(self, speed_factor):
+    def set_frighten(self, speed_factor):
         if self.mode == GhostMode.EATEN:
             return
         

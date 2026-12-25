@@ -18,6 +18,9 @@ def is_valid_name(name):
 
 
 def is_valid_score(num):
+    if isinstance(num, bool):
+        return False
+    
     if not isinstance(num, int) or num < 0:
         return False
     

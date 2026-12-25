@@ -2,6 +2,9 @@ from ..maze.pathfinding import reachable_cells
 from ..errors import ConfigError
 import random
 
+PACGUM = "pacgum"
+SUPER_PACGUM = "super_pacgum"
+
 class Items:
     def __init__(self, seed):
         self.rng = random.Random(seed)
@@ -10,7 +13,6 @@ class Items:
 
     def place_items(self, maze, start, pacgum_count):
         corners = set(maze.corners())
-        corners = maze.corners()
         walkable_cells = reachable_cells(maze, start)
         player_start = maze.center()
 
@@ -34,11 +36,11 @@ class Items:
     def eat(self, cell):
         if cell in self.pacgums:
             self.pacgums.remove(cell)
-            return "pacgum"
+            return PACGUM
 
         if cell in self.super_pacgums:
             self.super_pacgums.remove(cell)
-            return "super_pacgum"
+            return SUPER_PACGUM
 
         return None
 

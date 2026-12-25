@@ -121,22 +121,3 @@ class HighscoreStore:
             except OSError:
                 pass
             return False
-        
-    
-# store = HighscoreStore("test_scores.json")
-
-# for i in range(10):
-#     store.add(f"P{i}", 100 * (i + 1))      # scores 100 to 1000
-
-# print(store.qualifies(50))     # False: worse than the 10th (100)
-# print(store.qualifies(100))    # False: tie with the 10th
-# print(store.qualifies(150))    # True
-
-# store.add("ZERO", 150)
-# print(store.top()[-1])         # the 10th is now ZERO with 150 (100 was cut)
-
-# print(store.add("", 999))           # False: empty name (unless clean_name gives a default)
-# print(store.add("ZERO", -5))        # False: negative
-# print(store.add("ZERO", True))      # False: bool
-    
-    

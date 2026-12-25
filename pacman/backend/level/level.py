@@ -28,10 +28,10 @@ class Level:
         item = check_items(self.player, self.items)
 
         if item == "pacgum":
-            self.events.append("pacgum")
+            self.events.append(("pacgum"))
 
         elif item == "super_pacgum":
-            self.events.append("super_pacgum")
+            self.events.append(("super_pacgum"))
             self.on_super_pacgum()
             
         for ghost in self.ghosts:
@@ -41,11 +41,11 @@ class Level:
         
         for result, ghost in collesions:
             if result == "eat_ghost":
-                self.events.append(("ghost_eaten", ghost))
+                self.events.append(("ghost_eaten", self.ghost_combo))
                 self.on_ghost_eaten(ghost)
                 
             if result == "hit_player":
-                self.events.append(("player_hit", ghost))
+                self.events.append(("player_hit", self.ghost_combo))
                 self.on_player_hit()
             
         return self.events
