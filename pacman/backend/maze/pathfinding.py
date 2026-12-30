@@ -2,16 +2,20 @@ from collections import deque
 
 
 def _bfs(maze, start, forbidden=None):
-    queue = deque([start])    
-
-    distances = {start: 0} 
-    parents = {start: None}
+    if isinstance(start, list):
+        queue = deque(start)
+        distances = {start[0]: 0} 
+        parents = {start[0]: None}            
+    else:
+        queue = deque([start])
+        distances = {start: 0} 
+        parents = {start: None}
 
     while queue:
         current = queue.popleft()
 
         for neighbour in maze.neighbours(current):
-            if neighbour in distances:
+            if neighbour in distances or neighbour == forbidden:
                 continue
 
             distances[neighbour] = distances[current] + 1
@@ -33,7 +37,7 @@ def reachable_cells(maze, start):
 
 
 def first_step_towards(maze, start, goal, forbidden=None):
-    _ , parents = _bfs(maze,start)
+    _ , parents = _bfs(maze,start, forbidden)
     
     if goal not in parents:
             return None
@@ -42,7 +46,6 @@ def first_step_towards(maze, start, goal, forbidden=None):
     
     while parents[current] != start:
         current = parents[current]
-        
     return current
     
 
