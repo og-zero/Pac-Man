@@ -41,7 +41,7 @@ class Game:
             return
         
         dt = max(0.0, min(dt, MAX_DT))
-        events = self.level.update(dt, self.cheats)
+        events = self.level.update(dt)
         self.apply_events(events)
         self.check_end_conditions()
         

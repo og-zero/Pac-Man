@@ -18,7 +18,7 @@ class Level:
         self.events = []
     
     
-    def update(self, dt, cheats):
+    def update(self, dt):
         self.tick_timers(dt)
 
         remember_player_cell = self.player.cell

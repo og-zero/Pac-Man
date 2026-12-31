@@ -19,12 +19,12 @@ class Player(Entity):
         self.reset_position()
         self.wanted = None
 
-    def chose_direction(self, maze):
-        if self.wanted is not None and maze.can_move(maze, self.direction):
+    def choose_direction(self, maze):
+        if self.wanted is not None and maze.can_move(self.cell, self.wanted):
             self.direction = self.wanted
             return
 
-        elif self.direction is not None and maze.can_move(maze, self.direction):
+        elif self.direction is not None and maze.can_move(self.cell, self.direction):
             return 
 
         else:
