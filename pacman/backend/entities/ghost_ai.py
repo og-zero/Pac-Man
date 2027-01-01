@@ -8,7 +8,7 @@ class ChaseStrategy:
   
 class AmbushStrategy:
     def target(self, ghost, maze):
-        player = ghost.palyer
+        player = ghost.player
         px, py = player.cell
         
         if player.direction is None:

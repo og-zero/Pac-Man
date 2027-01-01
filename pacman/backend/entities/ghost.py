@@ -88,15 +88,15 @@ class Ghost(Entity):
         
         if self.mode == GhostMode.CHASE:
             self.reverse()
-        
+            
         self.mode = GhostMode.FRIGHTENED
         self.speed = self.normal_speed * speed_factor
         
     
     def reverse(self):
-        if not self.direction:
-            None
-        
+        if self.direction is None:
+            return
+ 
         self.cell = next_cell(self.cell, self.direction)
         self.direction = self.direction.opposite
         self.progress = 1 - self.progress
