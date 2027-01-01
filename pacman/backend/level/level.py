@@ -21,8 +21,8 @@ class Level:
     def update(self, dt):
         self.tick_timers(dt)
 
-        remember_player_cell = self.player.cell
-        remember_ghosts_cell = [ghost.cell for ghost in self.ghosts]
+        # remember_player_cell = self.player.cell
+        # remember_ghosts_cell = {ghost: ghost.cell for ghost in self.ghosts}
 
         self.player.update_movement(self.maze, dt)
         item = check_items(self.player, self.items)

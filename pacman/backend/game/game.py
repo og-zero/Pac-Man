@@ -14,7 +14,6 @@ from .snapshot import (GameSnapshot,
 
 MAX_DT = 0.1
 
-
 class Game:
     def __init__(self, config):
         self.config = config
